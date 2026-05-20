@@ -1,0 +1,77 @@
+{
+    "ethtool": {
+        "eth0.speed": {
+            "desc": "网卡速度（Mbps）",
+            "dtype": "int",
+            "options": [
+                100,
+                1000,
+                10000
+            ]
+        },
+        "eth0.duplex": {
+            "desc": "网卡双工模式",
+            "dtype": "string",
+            "options": [
+                "half",
+                "full"
+            ]
+        },
+        "eth0.autoneg": {
+            "desc": "自动协商",
+            "dtype": "string",
+            "options": [
+                "on",
+                "off"
+            ]
+        },
+        "eth0.txqueuelen": {
+            "desc": "发送队列长度",
+            "dtype": "int",
+            "range": [
+                1000,
+                10000
+            ]
+        },
+        "eth0.rxqueuelen": {
+            "desc": "接收队列长度",
+            "dtype": "int",
+            "range": [
+                1000,
+                10000
+            ]
+        },
+        "eth0.rx-frames": {
+            "desc": "接收帧中断合并",
+            "dtype": "int",
+            "range": [
+                0,
+                64
+            ]
+        },
+        "eth0.tx-frames": {
+            "desc": "发送帧中断合并",
+            "dtype": "int",
+            "range": [
+                0,
+                64
+            ]
+        },
+        "eth0.rx-usecs": {
+            "desc": "接收微秒中断合并",
+            "dtype": "int",
+            "range": [
+                0,
+                1000
+            ]
+        },
+        "eth0.tx-usecs": {
+            "desc": "发送微秒中断合并",
+            "dtype": "int",
+            "range": [
+                0,
+                1000
+            ]
+        }
+    }
+}

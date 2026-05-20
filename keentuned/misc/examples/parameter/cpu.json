@@ -1,0 +1,79 @@
+{
+    "cpu": {
+        "min_perf_pct": {
+            "desc": "CPU最小性能百分比（控制Intel P-state驱动）",
+            "dtype": "int",
+            "range": [
+                0,
+                100
+            ]
+        },
+        "max_perf_pct": {
+            "desc": "CPU最大性能百分比（控制Intel P-state驱动）",
+            "dtype": "int",
+            "range": [
+                0,
+                100
+            ]
+        },
+        "min_freq": {
+            "desc": "CPU最小频率（kHz）",
+            "dtype": "int",
+            "range": [
+                800000,
+                4000000
+            ]
+        },
+        "max_freq": {
+            "desc": "CPU最大频率（kHz）",
+            "dtype": "int",
+            "range": [
+                800000,
+                4000000
+            ]
+        },
+        "scaling_governor": {
+            "desc": "CPU频率调控器",
+            "dtype": "string",
+            "options": [
+                "performance",
+                "powersave",
+                "ondemand",
+                "conservative",
+                "schedutil"
+            ]
+        },
+        "sched_migration_cost_ns": {
+            "desc": "进程迁移成本阈值（纳秒）",
+            "dtype": "int",
+            "range": [
+                100000,
+                5000000
+            ]
+        },
+        "sched_latency_ns": {
+            "desc": "调度延迟（纳秒）",
+            "dtype": "int",
+            "range": [
+                1000000,
+                100000000
+            ]
+        },
+        "sched_wakeup_granularity_ns": {
+            "desc": "唤醒粒度（纳秒）",
+            "dtype": "int",
+            "range": [
+                100000,
+                10000000
+            ]
+        },
+        "sched_tunable_scaling": {
+            "desc": "调度器可调参缩放方式",
+            "dtype": "string",
+            "options": [
+                "linear",
+                "exponential"
+            ]
+        }
+    }
+}

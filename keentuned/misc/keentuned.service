@@ -1,0 +1,17 @@
+# Copyright (c) 2021-2024 Alibaba Cloud Computing Ltd.
+# SPDX-License-Identifier: MulanPSL-2.0
+[Unit]
+Description=AI Tuning tool Daemon
+Requires=dbus.service
+After=systemd-sysctl.service network.target dbus.service
+
+[Service]
+ExecStart=/usr/bin/keentuned
+Type=notify
+ExecStartPre=/bin/sh -c 'if systemctl -q is-active tuned.service; then \
+                             echo "tuned.service already running, will not start keentuned.service"; \
+                             exit 75; \
+                         fi'
+
+[Install]
+WantedBy=multi-user.target

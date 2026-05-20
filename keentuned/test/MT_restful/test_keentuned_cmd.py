@@ -1,0 +1,28 @@
+# Copyright (c) 2021-2023 Alibaba Cloud Computing Ltd.
+# SPDX-License-Identifier: MulanPSL-2.0
+import unittest
+import requests
+import json
+from common import keentuned_ip, keentuned_port
+
+class TestKeentunedCmd(unittest.TestCase):
+    def setUp(self) -> None:
+        self.proxies={"http": None, "https": None}
+        url = "http://{}:{}/status".format(keentuned_ip, keentuned_port)
+        re = requests.get(url, proxies=self.proxies)
+        if re.status_code != 200:
+            print("ERROR: Can't reach KeenTuned.")
+            exit()
+
+    def tearDown(self) -> None:
+        pass
+
+    def test_keentuned_server_FUN_cmd(self):
+        url = "http://{}:{}/{}".format(keentuned_ip, keentuned_port, "cmd")
+        data_base = {"cmd": "keentune --version"}
+
+        headers = {"Content-Type": "application/json"}
+        
+        result = requests.post(url, data=json.dumps(data_base), headers=headers, proxies=self.proxies)
+        self.assertEqual(result.status_code, 200)
+        self.assertIn('{"suc":true,"msg":"keentune version', result.text)

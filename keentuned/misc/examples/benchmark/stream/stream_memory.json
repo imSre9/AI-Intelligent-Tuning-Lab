@@ -1,0 +1,30 @@
+{
+  "benchmark": [
+    {
+      "benchmark_cmd": "python3 {remote_script_path}",
+      "local_script_path": "benchmark/stream/stream_memory.py",
+      "items": {
+        "Copy": {
+          "negative": false,
+          "weight": 25,
+          "strict": false
+        },
+        "Scale": {
+          "negative": false,
+          "weight": 25,
+          "strict": false
+        },
+        "Add": {
+          "negative": false,
+          "weight": 25,
+          "strict": false
+        },
+        "Triad": {
+          "negative": false,
+          "weight": 25,
+          "strict": false
+        }
+      }
+    }
+  ]
+}

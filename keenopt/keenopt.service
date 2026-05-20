@@ -1,0 +1,10 @@
+[Unit]
+Description=KeenTune Optimizer Service
+After=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+
+# No [Install] section because keenopt is a library, not a service

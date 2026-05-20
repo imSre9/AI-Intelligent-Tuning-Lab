@@ -1,0 +1,15 @@
+{
+  "benchmark": [
+    {
+      "benchmark_cmd": "python3 {remote_script_path} {target_ip}",
+      "local_script_path": "benchmark/iperf3/iperf3_network.py",
+      "items": {
+        "bandwidth": {
+          "negative": false,
+          "weight": 100,
+          "strict": false
+        }
+      }
+    }
+  ]
+}

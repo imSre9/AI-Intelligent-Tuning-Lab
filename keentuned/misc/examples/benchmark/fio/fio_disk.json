@@ -1,0 +1,20 @@
+{
+  "benchmark": [
+    {
+      "benchmark_cmd": "python3 {remote_script_path}",
+      "local_script_path": "benchmark/fio/fio_disk.py",
+      "items": {
+        "read_bw": {
+          "negative": false,
+          "weight": 50,
+          "strict": false
+        },
+        "write_bw": {
+          "negative": false,
+          "weight": 50,
+          "strict": false
+        }
+      }
+    }
+  ]
+}

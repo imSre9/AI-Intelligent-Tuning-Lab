@@ -1,0 +1,8 @@
+setuptools>=65.5.1
+tornado==6.1
+requests>=2.28.1
+numpy>=1.24
+xgboost>=1.7.5
+POAP
+pySOT
+scikit_learn>=1.2.2

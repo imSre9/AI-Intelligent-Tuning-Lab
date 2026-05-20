@@ -1,0 +1,20 @@
+{
+  "benchmark": [
+    {
+      "benchmark_cmd": "python3 {remote_script_path}",
+      "local_script_path": "benchmark/mlc/mlc_memory.py",
+      "items": {
+        "latency": {
+          "negative": true,
+          "weight": 50,
+          "strict": false
+        },
+        "bandwidth": {
+          "negative": false,
+          "weight": 50,
+          "strict": false
+        }
+      }
+    }
+  ]
+}

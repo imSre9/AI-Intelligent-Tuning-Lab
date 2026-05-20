@@ -1,0 +1,13 @@
+# Copyright (c) 2021-2023 Alibaba Cloud Computing Ltd.
+# SPDX-License-Identifier: MulanPSL-2.0
+[Unit]
+Description=AI Tuning tool Daemon For Bench
+After=systemd-sysctl.service network.target dbus.service keentuned.service
+Conflicts=cpupower.service
+
+[Service]
+ExecStart=/usr/bin/keentune-bench
+Type=simple
+
+[Install]
+WantedBy=multi-user.target

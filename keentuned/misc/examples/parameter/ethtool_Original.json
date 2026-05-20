@@ -1,0 +1,63 @@
+{
+    "sysctl": {
+        "kernel.sched_migration_cost_ns": {
+            "desc":"This variable is used to determine whether a process is still hot. If the running time of a process is shorter than the value of this variable, the kernel considers that the code of the process is still in the cache. Therefore, the process is still hot and is not considered during migration.",
+            "range": [100000, 5000000],
+            "dtype": "int"
+        },
+        "kernel.randomize_va_space": {
+            "desc":"Setting Memory Address Randomization",
+            "options": ["0", "1"],
+            "dtype": "string"
+        },
+        "kernel.ipv4.udp_mem": {
+            "desc":"The file contains four values: 1. Maximum number of signals of the same type (semmsl); 2. Maximum number of signals in the system, =semmni*semmsl (semmns); 3. Maximum number of operations (maximum number of semaphores that can be invoked) contained in each system invoking (semopm); 4. Maximum number of signal types in the system. A signal identifier represents a type (semmni).",
+            "options": ["16000 512000000 256 16000", "32000 1024000000 500 32000", "64000 2048000000 1000 64000"],
+            "dtype": "string"
+        },
+        "debug.exception-trace":{
+            "cmd_get":"sysctl -n debug.exception-trace",
+            "cmd_set":"sysctl -w debug.exception-trace=$value",
+            "desc":"Trace logging Linux kernel log segment errors",
+            "dtype":"string",
+            "needrestart":"false",
+            "options":[
+                "0",
+                "1"
+            ]
+        },
+        "dev.raid.speed_limit_max":{
+            "cmd_get":"sysctl -n dev.raid.speed_limit_max",
+            "cmd_set":"sysctl -w dev.raid.speed_limit_max=$value",
+            "desc":"Maximum RAID read rate",
+            "dtype":"int",
+            "needrestart":"false",
+            "range":[
+                100000,
+                10000000
+            ],
+            "step":100000
+        },
+        "dev.raid.speed_limit_min":{
+            "cmd_get":"sysctl -n dev.raid.speed_limit_min",
+            "cmd_set":"sysctl -w dev.raid.speed_limit_min=$value",
+            "desc":"Minimum RAID read rate",
+            "dtype":"int",
+            "needrestart":"false",
+            "range":[
+                1000,
+                50000
+            ],
+            "step":1000
+        }
+    },
+    "ethtool.c": {
+        "tx-frames": {
+            "desc":"Configuring NIC Interrupt Combination.",
+            "range": [0, 64],
+            "dtype": "int",
+            "cmd_get": "ethtool -c {NIC} | grep rx-frames: | awk '{print $2}'",
+            "cmd_set": "ethtool -C {NIC} rx-frames {VALUE}"
+        }
+    }
+}

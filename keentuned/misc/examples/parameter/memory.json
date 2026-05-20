@@ -1,0 +1,86 @@
+{
+    "memory": {
+        "overcommit_memory": {
+            "desc": "内存过度提交策略",
+            "dtype": "int",
+            "options": [
+                0,
+                1,
+                2
+            ]
+        },
+        "overcommit_ratio": {
+            "desc": "内存过度提交比例",
+            "dtype": "int",
+            "range": [
+                50,
+                150
+            ]
+        },
+        "swappiness": {
+            "desc": "交换分区使用倾向",
+            "dtype": "int",
+            "range": [
+                0,
+                100
+            ]
+        },
+        "dirty_background_ratio": {
+            "desc": "后台脏页写入阈值",
+            "dtype": "int",
+            "range": [
+                1,
+                50
+            ]
+        },
+        "dirty_ratio": {
+            "desc": "脏页写入阈值",
+            "dtype": "int",
+            "range": [
+                5,
+                90
+            ]
+        },
+        "dirty_expire_centisecs": {
+            "desc": "脏页过期时间（厘秒）",
+            "dtype": "int",
+            "range": [
+                100,
+                360000
+            ]
+        },
+        "dirty_writeback_centisecs": {
+            "desc": "脏页写回间隔（厘秒）",
+            "dtype": "int",
+            "range": [
+                50,
+                60000
+            ]
+        },
+        "min_free_kbytes": {
+            "desc": "最小空闲内存（KB）",
+            "dtype": "int",
+            "range": [
+                4096,
+                131072
+            ]
+        },
+        "nr_hugepages": {
+            "desc": "大页数量",
+            "dtype": "int",
+            "range": [
+                0,
+                16384
+            ]
+        },
+        "transparent_hugepage/enabled": {
+            "desc": "透明大页启用状态",
+            "dtype": "string",
+            "options": [
+                "always",
+                "madvise",
+                "never"
+            ]
+        }
+    }
+}

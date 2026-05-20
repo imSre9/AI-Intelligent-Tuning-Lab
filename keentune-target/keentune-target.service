@@ -1,0 +1,14 @@
+# Copyright (c) 2021-2023 Alibaba Cloud Computing Ltd.
+# SPDX-License-Identifier: MulanPSL-2.0
+[Unit]
+Description=Parameter setting agent 'keentune-target' pertains to tuning tool 'KeenTune'.
+After=systemd-sysctl.service network.target dbus.service keentuned.service
+Conflicts=cpupower.service
+
+[Service]
+EnvironmentFile=-/etc/systemd/user/keentune_target_sec.conf
+ExecStart=/usr/bin/keentune-target
+Type=simple
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+{
+  "benchmark": [
+    {
+      "benchmark_cmd": "python3 {remote_script_path}",
+      "local_script_path": "benchmark/unixbench/unixbench_system.py",
+      "items": {
+        "score": {
+          "negative": false,
+          "weight": 100,
+          "strict": false
+        }
+      }
+    }
+  ]
+}

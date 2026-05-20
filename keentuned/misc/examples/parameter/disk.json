@@ -1,0 +1,45 @@
+{
+    "disk": {
+        "sda.read_ahead_kb": {
+            "desc": "磁盘预读大小（KB）",
+            "dtype": "int",
+            "range": [
+                8,
+                4096
+            ]
+        },
+        "sda.nr_requests": {
+            "desc": "磁盘请求队列大小",
+            "dtype": "int",
+            "range": [
+                128,
+                4096
+            ]
+        },
+        "sda.scheduler": {
+            "desc": "磁盘调度器",
+            "dtype": "string",
+            "options": [
+                "cfq",
+                "deadline",
+                "noop"
+            ]
+        },
+        "sda.add_random": {
+            "desc": "是否添加随机数",
+            "dtype": "int",
+            "options": [
+                0,
+                1
+            ]
+        },
+        "sda.rotational": {
+            "desc": "是否为旋转磁盘",
+            "dtype": "int",
+            "options": [
+                0,
+                1
+            ]
+        }
+    }
+}
